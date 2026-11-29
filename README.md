@@ -12,7 +12,7 @@ Sesi bulunmayan veya desteklenmeyen dosyalar için uygulama açıklama gösterir
 
 ## Gizlilik
 
-Arayüz, yazı tipleri ve dönüştürme motoru tek HTML dosyasının içinde gelir. Tarayıcı, seçilen MP4’ü parça parça okur ve bir Web Worker’da dönüştürür. MP3, tarayıcının ürettiği geçici bir indirme bağlantısından alınır. Uygulama ağ isteği yapmaz, dosya yüklemez ve analiz verisi toplamaz. İçerik güvenliği politikası dış bağlantıları engeller.
+Arayüz, yazı tipleri ve dönüştürme motoru tek HTML dosyasının içinde gelir. Tarayıcı, seçilen MP4’ü parça parça okur ve bir Web Worker’da dönüştürür. MP3, tarayıcının ürettiği geçici bir indirme bağlantısından alınır. Uygulama dosya yüklemez ve analiz verisi toplamaz. İçerik güvenliği politikası uygulama kodunun ağ isteklerini engeller. Çevrimiçi sürümde barındırma sağlayıcısı, sayfayı sunmak için HTTPS isteğini işler.
 
 ## Kaynak koddan derleme
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; worker-src blob:; script-src 'sha256-OLSAl0FpUbILYildaiBPdbAsulIxMT45rnExf63iZzo=' 'wasm-unsafe-eval'; style-src 'sha256-c6J/o/J8Gzd58nFPZ7kFacT/6Ml2yiYHL4ooI/wtWwk='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; worker-src blob:; script-src 'sha256-OLSAl0FpUbILYildaiBPdbAsulIxMT45rnExf63iZzo=' 'wasm-unsafe-eval'; style-src 'sha256-Sf3eu5pPbsUM1ELDJ85kdMniv6XVoVMsk1rtxWFkLOM='">
   <meta name="description" content="MP4 videolarının sesini doğrudan cihazında MP3 olarak kaydet.">
   <title>Ses Ayır · MP4’ten MP3’e</title>
   <style>@font-face {
@@ -188,7 +188,7 @@ button { font: inherit; }
   border-radius: 4px 4px 0 0;
 }
 
-main.frame { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+main.frame { padding-block-start: clamp(2.5rem, 6vw, 4.5rem); }
 .intro { margin-block-end: 1.5rem; }
 
 h1, h2 {
@@ -422,11 +422,54 @@ progress { display: block; inline-size: 100%; margin-block: .5rem; accent-color:
   font-size: .9375rem;
 }
 
-footer {
-  margin-block-start: 1rem;
+.site-footer {
+  padding-block: 1rem 2rem;
   color: var(--secondary);
   font-size: .8125rem;
 }
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+}
+
+.footer-row p, .privacy-copy p { margin: 0; }
+
+.site-footer a {
+  color: var(--ink);
+  font-weight: 500;
+  text-underline-offset: .18em;
+}
+
+.footer-row a { padding-block: .25rem; }
+
+.footer-privacy summary {
+  inline-size: fit-content;
+  min-block-size: 1.5rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.site-footer a:focus-visible, .footer-privacy summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.privacy-copy {
+  max-inline-size: 64ch;
+  margin-block-start: .375rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: .875rem;
+}
+
+.privacy-copy p + p { margin-block-start: .5rem; }
+.dedication { margin: .75rem 0 0; font-size: .75rem; }
 
 .sr-only {
   position: absolute;
@@ -518,9 +561,22 @@ footer {
     <p id="notice" class="notice" role="alert"></p>
     <p id="status" class="sr-only" role="status"></p>
     <noscript><p class="notice">Dönüştürmek için JavaScript’i etkinleştir.</p></noscript>
-
-    <footer>Dosyaların cihazında kalır.</footer>
   </main>
+
+  <footer class="frame site-footer">
+    <div class="footer-row">
+      <p>Dosyaların cihazında kalır.</p>
+      <a href="https://github.com/mertacik/local-mp3" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <details class="footer-privacy">
+      <summary>Gizlilik</summary>
+      <div class="privacy-copy">
+        <p>Seçtiğin MP4 ve oluşturulan MP3 cihazında kalır. Dosya adları ve içerikleri sunucuya gönderilmez. Dönüştürücünün kodu çerez veya analiz aracı kullanmaz.</p>
+        <p>Sayfayı çevrimiçi açtığında Cloudflare, siteyi sunmak ve korumak için IP adresi, istenen adres ve tarayıcı bilgisi gibi bağlantı verilerini işleyebilir. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare gizlilik politikası</a></p>
+      </div>
+    </details>
+    <p class="dedication">Ruby için</p>
+  </footer>
 
   <script id="worker-source" type="text/plain">"use strict";
 

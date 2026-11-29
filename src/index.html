@@ -79,9 +79,22 @@
     <p id="notice" class="notice" role="alert"></p>
     <p id="status" class="sr-only" role="status"></p>
     <noscript><p class="notice">Dönüştürmek için JavaScript’i etkinleştir.</p></noscript>
-
-    <footer>Dosyaların cihazında kalır.</footer>
   </main>
+
+  <footer class="frame site-footer">
+    <div class="footer-row">
+      <p>Dosyaların cihazında kalır.</p>
+      <a href="https://github.com/mertacik/local-mp3" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <details class="footer-privacy">
+      <summary>Gizlilik</summary>
+      <div class="privacy-copy">
+        <p>Seçtiğin MP4 ve oluşturulan MP3 cihazında kalır. Dosya adları ve içerikleri sunucuya gönderilmez. Dönüştürücünün kodu çerez veya analiz aracı kullanmaz.</p>
+        <p>Sayfayı çevrimiçi açtığında Cloudflare, siteyi sunmak ve korumak için IP adresi, istenen adres ve tarayıcı bilgisi gibi bağlantı verilerini işleyebilir. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare gizlilik politikası</a></p>
+      </div>
+    </details>
+    <p class="dedication">Ruby için</p>
+  </footer>
 
   <script id="worker-source" type="text/plain">{{worker}}</script>
   <script id="engine-binary" type="text/plain">{{wasm}}</script>
