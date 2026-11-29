@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="{{csp}}">
+  <meta name="description" content="MP4 videolarının sesini doğrudan cihazında MP3 olarak kaydet.">
+  <title>Ses Ayır · MP4’ten MP3’e</title>
+  <style>{{styles}}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame header-content">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        Ses Ayır
+      </div>
+      <span class="offline"><span class="lock" aria-hidden="true"></span>Çevrimdışı çalışır</span>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="intro">
+      <div>
+        <h1>Videodan sesi al.</h1>
+        <p>MP4 videonun sesini cihazında MP3 olarak kaydet.</p>
+      </div>
+      <div class="wave" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <section class="converter" aria-label="MP4’ten MP3’e dönüştürücü">
+      <input id="file-input" type="file" accept=".mp4,video/mp4" hidden>
+      <div id="drop-zone" class="drop-zone">
+        <div id="empty-state" class="drop-content">
+          <span class="video-icon" aria-hidden="true"></span>
+          <h2>MP4 dosyanı buraya bırak</h2>
+          <button id="pick-file" class="button primary" type="button">Dosya seç</button>
+        </div>
+
+        <div id="selected-state" class="drop-content selected" hidden>
+          <div class="file-details">
+            <span class="video-icon" aria-hidden="true"></span>
+            <div class="file-text">
+              <h2 id="file-name" dir="auto"></h2>
+              <p id="file-size"></p>
+            </div>
+          </div>
+
+          <div id="ready-state" class="actions">
+            <button id="convert" class="button primary" type="button">MP3’e dönüştür</button>
+            <button id="replace-file" class="button secondary" type="button">Dosyayı değiştir</button>
+          </div>
+
+          <div id="working-state" class="working" hidden>
+            <label for="progress" id="progress-label">Ses ayrılıyor…</label>
+            <progress id="progress" max="100"></progress>
+            <button id="cancel" class="button secondary" type="button">İptal et</button>
+          </div>
+
+          <div id="download-state" class="actions" hidden>
+            <a id="download" class="button primary">MP3’ü indir</a>
+            <button id="next-file" class="button secondary" type="button">Başka dosya seç</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="format-strip">
+        <span class="format">MP4 <span class="format-arrow" aria-hidden="true"></span> <span class="sr-only">biçiminden</span> MP3 <span class="sr-only">biçimine</span></span>
+        <span>192 kb/sn</span>
+      </div>
+    </section>
+
+    <p id="notice" class="notice" role="alert"></p>
+    <p id="status" class="sr-only" role="status"></p>
+    <noscript><p class="notice">Dönüştürmek için JavaScript’i etkinleştir.</p></noscript>
+
+    <footer>
+      <span class="lock" aria-hidden="true"></span>
+      Dosyaların cihazında kalır.
+    </footer>
+  </main>
+
+  <script id="worker-source" type="text/plain">{{worker}}</script>
+  <script id="engine-binary" type="text/plain">{{wasm}}</script>
+  <script>{{app}}</script>
+</body>
+</html>
