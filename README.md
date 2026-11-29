@@ -12,11 +12,13 @@ Sesi bulunmayan veya desteklenmeyen dosyalar için uygulama açıklama gösterir
 
 ## Gizlilik
 
-Arayüz ve dönüştürme motoru tek HTML dosyasının içinde gelir. Tarayıcı, seçilen MP4’ü parça parça okur ve bir Web Worker’da dönüştürür. MP3, tarayıcının ürettiği geçici bir indirme bağlantısından alınır. Uygulama ağ isteği yapmaz, dosya yüklemez ve analiz verisi toplamaz. İçerik güvenliği politikası dış bağlantıları engeller.
+Arayüz, yazı tipleri ve dönüştürme motoru tek HTML dosyasının içinde gelir. Tarayıcı, seçilen MP4’ü parça parça okur ve bir Web Worker’da dönüştürür. MP3, tarayıcının ürettiği geçici bir indirme bağlantısından alınır. Uygulama ağ isteği yapmaz, dosya yüklemez ve analiz verisi toplamaz. İçerik güvenliği politikası dış bağlantıları engeller.
 
 ## Kaynak koddan derleme
 
 Arayüz kaynakları `src/` altında. Değişikliklerden sonra `node scripts/build.mjs` ile `index.html` dosyasını yeniden üret. Depoda hazır bulunan WebAssembly motorunu kullanır.
+
+Newsreader ve Instrument Sans yazı tiplerinin dosyaları ve SIL Open Font License metinleri [src/fonts/](src/fonts/) dizinindedir.
 
 Motoru yeniden derlemek için Emscripten SDK 4.0.23’ü etkinleştir ve `./scripts/build-engine.sh` çalıştır. Ardından `node scripts/build.mjs` ile motoru HTML’ye göm. Derleme, `engine/sources/` dizinindeki sabitlenmiş kaynakları kullanır.
 

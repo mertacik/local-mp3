@@ -21,16 +21,22 @@
 
   <main class="frame">
     <div class="intro">
-      <div>
-        <h1>Videodan sesi al.</h1>
-        <p>MP4 videonun sesini cihazında MP3 olarak kaydet.</p>
-      </div>
-      <div class="wave" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
+      <h1>Videodan sesi al.</h1>
+      <p>MP4 videonun sesini cihazında MP3 olarak kaydet.</p>
     </div>
 
     <section class="converter" aria-label="MP4’ten MP3’e dönüştürücü">
+      <div class="format-strip">
+        <span class="format">
+          <span class="chip">MP4</span>
+          <span class="format-arrow" aria-hidden="true"></span>
+          <span class="sr-only">biçiminden</span>
+          <span class="chip">MP3</span>
+          <span class="sr-only">biçimine</span>
+        </span>
+        <span>192 kb/sn</span>
+      </div>
+
       <input id="file-input" type="file" accept=".mp4,video/mp4" hidden>
       <div id="drop-zone" class="drop-zone">
         <div id="empty-state" class="drop-content">
@@ -59,16 +65,14 @@
             <button id="cancel" class="button secondary" type="button">İptal et</button>
           </div>
 
-          <div id="download-state" class="actions" hidden>
-            <a id="download" class="button primary">MP3’ü indir</a>
-            <button id="next-file" class="button secondary" type="button">Başka dosya seç</button>
+          <div id="download-state" hidden>
+            <p class="success-badge"><span class="check" aria-hidden="true"></span>MP3 hazır</p>
+            <div class="actions">
+              <a id="download" class="button primary">MP3’ü indir</a>
+              <button id="next-file" class="button secondary" type="button">Başka dosya seç</button>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="format-strip">
-        <span class="format">MP4 <span class="format-arrow" aria-hidden="true"></span> <span class="sr-only">biçiminden</span> MP3 <span class="sr-only">biçimine</span></span>
-        <span>192 kb/sn</span>
       </div>
     </section>
 
@@ -76,10 +80,7 @@
     <p id="status" class="sr-only" role="status"></p>
     <noscript><p class="notice">Dönüştürmek için JavaScript’i etkinleştir.</p></noscript>
 
-    <footer>
-      <span class="lock" aria-hidden="true"></span>
-      Dosyaların cihazında kalır.
-    </footer>
+    <footer>Dosyaların cihazında kalır.</footer>
   </main>
 
   <script id="worker-source" type="text/plain">{{worker}}</script>
